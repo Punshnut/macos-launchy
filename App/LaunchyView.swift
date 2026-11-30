@@ -6850,12 +6850,13 @@ struct LauncherView: View {
         return trimmed.isEmpty ? FolderItem.defaultName : trimmed
     }
 
-    /// Opens the selected bundle in Finder.
+    /// Reveals the selected bundle in Finder with the .app highlighted and hides the launcher.
     private func showInFinder(_ app: AppItem) {
         guard let url = app.bundleURL else { return }
-        let directoryURL = url.deletingLastPathComponent()
-        // Open the containing folder directly to avoid triggering file-access prompts when revealing bundles.
-        NSWorkspace.shared.open(directoryURL)
+        activeFolder = nil
+        NSWorkspace.shared.activateFileViewerSelecting([url])
+        // Don't restore focus: that would reactivate the previous app on top of Finder.
+        (NSApp?.delegate as? LaunchyAppDelegate)?.fadeOutLauncherWindow(restoreFocus: false)
     }
 
     /// Adds or updates hidden app entries and removes them from the current grid.

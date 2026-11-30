@@ -10,6 +10,16 @@ confirm. You only need to do this once; after that it opens normally like
 any other app. See [Contributing](Contributing) for the full build
 walkthrough.
 
+## macOS warns about Launchy and other apps after "Show in Finder"
+
+When you use **Show in Finder** on an app, macOS may show a privacy
+notification saying Launchy was prevented from modifying apps. Launchy
+doesn't change anything: it only asks Finder to highlight the app, and
+macOS checks this under **App Management**. There's nothing to accept in the
+notification, and you can safely dismiss it. Finder still opens with the app
+selected. If you'd rather allow it, you can look for Launchy under System
+Settings → Privacy & Security → App Management.
+
 ## A media key hotkey doesn't trigger Launchy
 
 If you've set your show/hide hotkey to include a media key (volume,

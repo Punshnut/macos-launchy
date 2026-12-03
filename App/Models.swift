@@ -55,8 +55,18 @@ struct AppItem: Identifiable, Hashable {
         self.hasCustomIcon = hasCustomIcon
     }
 
+    /// Compares visible content, not just identity: SwiftUI skips redrawing views whose inputs
+    /// compare equal, so renames must make items unequal. Use `id` to look an item up.
     static func == (lhs: AppItem, rhs: AppItem) -> Bool {
         lhs.id == rhs.id
+            && lhs.displayName == rhs.displayName
+            && lhs.localizedDisplayName == rhs.localizedDisplayName
+            && lhs.customName == rhs.customName
+            && lhs.bundleIdentifier == rhs.bundleIdentifier
+            && lhs.bundleURL?.path == rhs.bundleURL?.path
+            && lhs.isUserApplication == rhs.isUserApplication
+            && lhs.isCoreServiceApplication == rhs.isCoreServiceApplication
+            && lhs.hasCustomIcon == rhs.hasCustomIcon
     }
 
     /// Hashes solely by stable UUID identity.
@@ -157,8 +167,16 @@ enum LauncherItem: Identifiable, Hashable {
         }
     }
 
+    /// Content equality, so folder renames and membership changes redraw the grid.
     static func == (lhs: LauncherItem, rhs: LauncherItem) -> Bool {
-        lhs.id == rhs.id
+        switch (lhs, rhs) {
+        case (.app(let lhsApp), .app(let rhsApp)):
+            return lhsApp == rhsApp
+        case (.folder(let lhsFolder), .folder(let rhsFolder)):
+            return lhsFolder == rhsFolder
+        default:
+            return false
+        }
     }
 
     /// Hashes launcher items by stable identity across enum cases.

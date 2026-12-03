@@ -388,7 +388,7 @@ struct GridReorderDropDelegate: DropDelegate {
         if modifierMode == .swap {
             guard let targetItemIndex,
                   items.indices.contains(targetItemIndex),
-                  let currentDraggedIndex = items.firstIndex(of: draggedItem) else {
+                  let currentDraggedIndex = items.firstIndex(where: { $0.id == draggedItem.id }) else {
                 afterReorder(nil)
                 return true
             }
@@ -501,7 +501,7 @@ struct GridReorderDropDelegate: DropDelegate {
     private var effectivePageItemCount: Int {
         let baseCount = max(min(pageItemCount, boundedPageItemCount), 0)
         guard let draggedItem else { return baseCount }
-        guard let draggedIndex = items.firstIndex(of: draggedItem) else { return baseCount }
+        guard let draggedIndex = items.firstIndex(where: { $0.id == draggedItem.id }) else { return baseCount }
         if draggedIndex >= pageStartIndex && draggedIndex < pageStartIndex + baseCount {
             return max(baseCount - 1, 0)
         }

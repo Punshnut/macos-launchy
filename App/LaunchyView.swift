@@ -2494,7 +2494,7 @@ struct LauncherView: View {
                 animation: animation
             )
         }
-        guard let originalIndex = snapshot.firstIndex(of: item) else { return nil }
+        guard let originalIndex = snapshot.firstIndex(where: { $0.id == item.id }) else { return nil }
         guard snapshot.indices.contains(targetIndex), targetIndex != originalIndex else { return nil }
 
         var updated = snapshot
@@ -2514,7 +2514,7 @@ struct LauncherView: View {
         guard
             let draggedItem,
             let originIndex = dragOriginIndex,
-            let currentIndex = orderedItems.firstIndex(of: draggedItem),
+            let currentIndex = orderedItems.firstIndex(where: { $0.id == draggedItem.id }),
             currentIndex != originIndex
         else {
             return
@@ -2525,7 +2525,7 @@ struct LauncherView: View {
 
     /// Captures initial drag index for modifier-triggered snapback.
     private func captureDragOrigin(for item: LauncherItem) {
-        dragOriginIndex = orderedItems.firstIndex(of: item)
+        dragOriginIndex = orderedItems.firstIndex(where: { $0.id == item.id })
         dragOriginItemsSnapshot = orderedItems
         dragOriginPageSizesSnapshot = activePageSizes(for: orderedItems.count)
         isDragModifierSnapActive = false
@@ -2550,7 +2550,7 @@ struct LauncherView: View {
         targetPageHint: Int? = nil,
         animation: Animation? = nil
     ) -> Int? {
-        guard let originalIndex = orderedItems.firstIndex(of: item) else { return nil }
+        guard let originalIndex = orderedItems.firstIndex(where: { $0.id == item.id }) else { return nil }
         enterPerformanceShedding(duration: 0.6, cancelHeavyWork: false)
         let currentSizes = activePageSizes(for: orderedItems.count)
         var updated = orderedItems
@@ -2618,7 +2618,7 @@ struct LauncherView: View {
         }) else { return }
 
         guard case var .folder(folder) = orderedItems[folderIndex] else { return }
-        guard let originalIndex = folder.apps.firstIndex(of: app) else { return }
+        guard let originalIndex = folder.apps.firstIndex(where: { $0.id == app.id }) else { return }
         guard targetIndex != originalIndex else { return }
         enterPerformanceShedding(duration: 0.6, cancelHeavyWork: false)
 
@@ -2694,15 +2694,7 @@ struct LauncherView: View {
             }
             activeFolder = folder
         }
-        refreshItemCachesAfterContentEdit(updated)
         persistOrderChange()
-    }
-
-    /// Refreshes the grid cache and search metadata after an in-place edit (e.g. rename).
-    /// `LauncherItem` equality is id-only, so `onChange(of: orderedItems)` does not fire for these edits.
-    private func refreshItemCachesAfterContentEdit(_ items: [LauncherItem]) {
-        scheduleSearchMetadataRebuild(for: items)
-        updateFilteredItems(using: items)
     }
 
     /// Lifts an app out of an open folder so it can participate in root-grid drag flow.
@@ -2762,11 +2754,11 @@ struct LauncherView: View {
 
         enterPerformanceShedding(duration: 0.9, cancelHeavyWork: true)
         var updated = orderedItems
-        guard let draggedIndex = updated.firstIndex(of: dragged) else { return }
+        guard let draggedIndex = updated.firstIndex(where: { $0.id == dragged.id }) else { return }
         let currentSizes = activePageSizes(for: orderedItems.count)
         updated.remove(at: draggedIndex)
         var workingSizes = pageSizesAfterRemoval(currentSizes, removingIndex: draggedIndex, currentCount: orderedItems.count)
-        guard let targetIndex = updated.firstIndex(of: target) else { return }
+        guard let targetIndex = updated.firstIndex(where: { $0.id == target.id }) else { return }
 
         let mergedFolder: FolderItem
         switch (dragged, target) {
@@ -3718,7 +3710,7 @@ struct LauncherView: View {
         if let live = lastLiveReorderTargetIndex {
             return live
         }
-        if let dragged = draggedItem, let index = orderedItems.firstIndex(of: dragged) {
+        if let dragged = draggedItem, let index = orderedItems.firstIndex(where: { $0.id == dragged.id }) {
             return index
         }
         return dragOriginIndex
@@ -3730,8 +3722,8 @@ struct LauncherView: View {
             return live
         }
         if let dragged = draggedFolderApp ?? currentDraggedApp(),
-           folder.apps.contains(dragged),
-           let index = folder.apps.firstIndex(of: dragged) {
+           folder.apps.contains(where: { $0.id == dragged.id }),
+           let index = folder.apps.firstIndex(where: { $0.id == dragged.id }) {
             return index
         }
         return nil
@@ -4741,7 +4733,7 @@ struct LauncherView: View {
                     draggedApp: $draggedFolderApp,
                     resolveDraggedApp: { currentDraggedApp() },
                     isAppInFolder: { app in
-                        folder.apps.contains(app)
+                        folder.apps.contains(where: { $0.id == app.id })
                     },
                     performReorder: { app, target in
                         reorderApp(app, inFolderWithID: folder.id, to: target, animated: true, animation: folderReorderAnimation)
@@ -6817,7 +6809,6 @@ struct LauncherView: View {
         }
 
         orderedItems = items
-        refreshItemCachesAfterContentEdit(items)
         persistOrderChange()
     }
 

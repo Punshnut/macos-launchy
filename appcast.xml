@@ -9,8 +9,8 @@
     <language>en</language>
 
     <item>
-      <title>Launchy 2026.9</title>
-      <pubDate>Sat, 31 Oct 2026 08:49:32 +0100</pubDate>
+      <title>Launchy 2026.10</title>
+      <pubDate>Mon, 07 Dec 2026 05:59:08 +0100</pubDate>
       <description><![CDATA[
 <style>
   body { font: -apple-system-body; color: #1d1d1f; margin: 16px; line-height: 1.4; }
@@ -24,41 +24,40 @@
   .perf { background: #2a7fd4; } .improve { background: #7a4fd6; }
   .tagline { opacity: 0.7; margin-top: 18px; }
 </style>
-<p>A maintenance release focused on Dock and focus behavior, folder management, and click and scroll handling, plus a round of code cleanup and wiki improvements.</p>
+<p>The last feature update of the year: opt-in Liquid Glass folders and a restyled settings window on macOS 26+, a fully custom grid with an adjustable Floaty panel, and a long list of paging, focus and background fixes.</p>
 <h2>Features</h2>
 <ul>
-  <li><span class="tag new">NEW</span>Added “Delete folder” and “Remove from folder” actions (localized)</li>
+  <li><span class="tag new">NEW</span>Added opt-in Liquid Glass folders on macOS 26+ via a new Visuals setting (localized in all languages)</li>
+  <li><span class="tag new">NEW</span>Restyled the settings window with Liquid Glass controls on macOS 26+, keeping the frosted look as the fallback on earlier versions</li>
+  <li><span class="tag new">NEW</span>Added a custom grid size and an adjustable Floaty panel size; the Floaty icon size now follows the grid (#27, #28, #29)</li>
+  <li><span class="tag new">NEW</span>Added &quot;Show in Finder&quot; highlighting of the app in Finder, and the launcher now hides when you use it</li>
+  <li><span class="tag new">NEW</span>Documented the macOS privacy warning that can appear for Show in Finder</li>
 </ul>
 <h2>Fixes</h2>
 <ul>
-  <li><span class="tag fix">FIX</span>Fixed the Dock icon reappearing when “Hide Dock icon” is enabled (#21)</li>
-  <li><span class="tag fix">FIX</span>Fixed focus handover when the launcher opened from the Dock is dismissed, and made Launchy claim activation on Dock reopen (#22)</li>
-  <li><span class="tag fix">FIX</span>Fixed Floaty mode losing its selection when the presentation check fails (#20)</li>
-  <li><span class="tag fix">FIX</span>Fixed the launcher reopening when an app launched from it quits (#23)</li>
-  <li><span class="tag fix">FIX</span>Fixed folder names not refreshing after a rename, folders reopening with settings open, and folder details</li>
-  <li><span class="tag fix">FIX</span>Restored focus to the previous app synchronously on dismiss</li>
-  <li><span class="tag fix">FIX</span>Limited the app icon hit area to the icon and its label (#19)</li>
-  <li><span class="tag fix">FIX</span>Fixed mouse wheel paging in horizontal mode, which now follows natural scrolling (#17)</li>
-  <li><span class="tag fix">FIX</span>Registered the page-arrow hitboxes so clicks no longer dismiss the launcher</li>
+  <li><span class="tag fix">FIX</span>Fixed renamed folders and apps showing their old name until the next relaunch (#34)</li>
+  <li><span class="tag fix">FIX</span>Fixed the page layout being lost when the grid size changes, and added missing localizations</li>
+  <li><span class="tag fix">FIX</span>Fixed wheel and keyboard paging using a stale page count after resizing icons (#30)</li>
+  <li><span class="tag fix">FIX</span>Fixed Vertical paging reacting to Left/Right keys, and fast mouse wheel scrolling now moves one page at a time (#31, #33)</li>
+  <li><span class="tag fix">FIX</span>Fixed reopening Floaty being slow, especially in Low Power Mode, by keeping icon caches across hide/show (#32)</li>
+  <li><span class="tag fix">FIX</span>Fixed the Fullscreen launcher not being dismissable with the Transparent background (#26)</li>
+  <li><span class="tag fix">FIX</span>Unified the background look across Floaty and Fullscreen and kept text readable on every preset (#25)</li>
+  <li><span class="tag fix">FIX</span>Fixed the Fullscreen launcher closing on Dock click under Stage Manager and restored focus on real deactivation (#24)</li>
 </ul>
-<h2>Maintenance</h2>
+<h2>Improvements</h2>
 <ul>
-  <li><span class="tag improve">IMPROVE</span>Removed dead code, unreachable OS fallbacks, and unused strings</li>
-</ul>
-<h2>Documentation</h2>
-<ul>
-  <li><span class="tag improve">IMPROVE</span>Documented “Remove from folder” and “Delete folder” in the wiki</li>
-  <li><span class="tag improve">IMPROVE</span>Fixed wiki inaccuracies and added a Tips and Tricks page</li>
+  <li><span class="tag improve">IMPROVE</span>Reworked background and label contrast logic per mode</li>
+  <li><span class="tag improve">IMPROVE</span>Added a wiki page for Liquid Glass and Appearance and refreshed the Home, Sidebar, Settings, Organizing, Troubleshooting and Contributing pages</li>
 </ul>
 <p class="tagline"><em>Launchy is the free open-source Launchpad alternative macOS users have been waiting for. Fullscreen mode mirrors the classic Launchpad experience but adds richer controls, while Floaty Mode doubles as a HUD with fast toggles that match the new macOS design without changing the behavior you rely on. It scans your apps, caches icons, and keeps a responsive grid ready on every Space - a universal binary that runs natively on both Apple Silicon (M-series) and Intel Macs, all completely free.</em></p>
       ]]></description>
       <enclosure
     url="https://github.com/Punshnut/macos-launchy/releases/latest/download/Launchy.dmg"
-    sparkle:shortVersionString="2026.9"
-    sparkle:version="3"
-    length="9841559"
+    sparkle:shortVersionString="2026.10"
+    sparkle:version="4"
+    length="10172193"
     type="application/octet-stream"
-    sparkle:edSignature="7+E20Q84BIPbG4AMQW82CygheOyqak06ltVHBdWdFCHUjXfm5Sbfp45Snrv6L5D/0J6j55/+hko6sJts8AleAg==" />
+    sparkle:edSignature="7cFpMhGMT3yN4DBRa7oxdq8tUd8zi4DoYIMbfSu4RMvs/8ZxEgycz5LgZqL99cdoI72rU/AHC1yDIwB8yxC+Bg==" />
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
     </item>
   </channel>

@@ -38,7 +38,7 @@ draw the glass, so it follows what you choose in System Settings:
 
 ## Good to know
 
-- The setting is stored on this Mac only and is not part of a backup export.
+- The setting is stored on your Mac only and is not part of a backup export.
 - Glass looks best over a calm background. Over a very busy or very bright
   wallpaper, a **Solid color** or **Light blur** background
   (see [Backgrounds and Colors](Backgrounds-and-Colors)) can read better.
